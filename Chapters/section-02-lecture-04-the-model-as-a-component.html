@@ -27,6 +27,13 @@
   figcaption { font-size:.85rem; color:var(--on-surface-variant); margin-top:.4rem; }
   .sources { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--outline-variant); font-size:.9rem; color:var(--on-surface-variant); }
   a { color:var(--primary); }
+  .recap { background:var(--surface); border:1px solid var(--outline-variant); border-radius:6px; padding:1.25rem 1.5rem; margin:0 0 2.5rem; }
+  .recap h2 { margin:0 0 .5rem; font-size:1.25rem; }
+  .recap ul { margin:.5rem 0 1rem; }
+  .recap li { margin:.3rem 0; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; margin:.5rem 0 1rem; }
+  th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--outline-variant); vertical-align:top; }
+  th { color:var(--on-surface-variant); font-family:var(--font-label); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; font-weight:500; }
 </style>
 </head>
 <body>
@@ -34,6 +41,37 @@
   <p class="label">Section 2 · Lecture 4 · Building blocks of AI systems</p>
   <h1>The model as a component</h1>
   <p class="meta">Book pp. 13–17 · Cheat sheet: Section 2, p. 1 · Transcript: lecture 4</p>
+
+  <section class="recap">
+    <h2>Ready reckoner (read this before the exam)</h2>
+    <p class="meta" style="margin:0 0 .5rem;border:0;padding:0">Summary of lecture 4. Sources: book pp. 13–17, cheat sheet Section 2 p. 1.</p>
+    <ul>
+      <li><strong>The model is text in, text out.</strong> You send a prompt and get a completion back.</li>
+      <li><strong>Its spec:</strong> slow (seconds), billed per token, input limited by the context window, no memory between calls, output varies run to run.</li>
+      <li><strong>Token:</strong> a chunk of text, about three quarters of a word. Billing, limits and speed are all in tokens.</li>
+      <li><strong>Output costs more than input.</strong> The cheat sheet's illustrative ratio is about 5x.</li>
+      <li><strong>Context window</strong> holds instructions, tool definitions, retrieved documents, the conversation, the question, then room for the answer.</li>
+      <li><strong>No memory:</strong> turn 21 resends turns 1 to 20. "Memory" is your code putting text back in.</li>
+      <li><strong>A full window</strong> costs more on every call, starts slower, and buries details. Design question: send the least that still gets a good answer.</li>
+      <li><strong>Streaming</strong> shows words as they come. Same total time, earlier first words. Stream when a person is reading.</li>
+      <li><strong>Non-deterministic:</strong> the same prompt can give different answers. One good demo proves little. Test many examples and count (evals).</li>
+    </ul>
+    <table>
+      <tr><th>Number</th><th>Meaning</th></tr>
+      <tr><td>1 token</td><td>about 3/4 of a word</td></tr>
+      <tr><td>1,000 tokens</td><td>about 750 words, about a page and a half</td></tr>
+      <tr><td>Instructions</td><td>about 1,000 tokens</td></tr>
+      <tr><td>One retrieved document</td><td>about 2,000 tokens</td></tr>
+      <tr><td>A long conversation</td><td>tens of thousands of tokens</td></tr>
+      <tr><td>Output price vs input</td><td>about 5x (illustrative)</td></tr>
+    </table>
+    <h3>One-liners to say</h3>
+    <ul>
+      <li>"Text in, text out. Slow, priced per token, varies from run to run."</li>
+      <li>"The context window is all it sees. Send the least that still gets a good answer."</li>
+      <li>"One good demo proves little. Test many examples and count how often the system is right."</li>
+    </ul>
+  </section>
 
   <h2>1. The model is a component with a spec</h2>
   <p><strong>What it is.</strong> You send the model a <em>prompt</em> (your text). It sends back a <em>completion</em> (its text). That is the interface. Behind it, the model has a spec, like any other dependency: it is slow, it is billed per token, it has an input size limit, it forgets everything between calls, and its output can change from run to run.</p>
